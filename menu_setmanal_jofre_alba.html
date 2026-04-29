@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menú Setmanal — Jofre & Alba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FFF8F0;
+  --warm: #FFF1E6;
+  --card: #FFFFFF;
+  --text: #2D2A26;
+  --text2: #6B6560;
+  --text3: #9E9791;
+  --jofre: #2D7DD2;
+  --jofre-bg: #EBF3FC;
+  --jofre-light: #D4E6F9;
+  --alba: #B44BC7;
+  --alba-bg: #F8EEFA;
+  --alba-light: #EFDBF3;
+  --green: #3DA35D;
+  --green-bg: #E8F5ED;
+  --orange: #F18F01;
+  --orange-bg: #FFF0DB;
+  --coral: #E8553A;
+  --coral-bg: #FDEDEA;
+  --teal: #20A39E;
+  --teal-bg: #E4F5F4;
+  --yellow: #F5CB5C;
+  --yellow-bg: #FFF9E6;
+  --shadow: 0 2px 12px rgba(45,42,38,.07);
+  --shadow-lg: 0 6px 24px rgba(45,42,38,.1);
+  --r: 16px;
+  --r-sm: 10px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Nunito',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.5;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+.header {
+  background:linear-gradient(135deg,#FF6B6B 0%,#F18F01 40%,#F5CB5C 100%);
+  padding:28px 20px 20px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.header::after {
+  content:'🥗🚴‍♂️🍳🥑🍌🏋️‍♀️';
+  position:absolute;
+  bottom:-4px;
+  left:0;
+  width:100%;
+  font-size:22px;
+  letter-spacing:12px;
+  opacity:.3;
+  text-align:center;
+}
+.header h1 {
+  font-family:'Quicksand',sans-serif;
+  font-weight:800;
+  font-size:26px;
+  color:#fff;
+  text-shadow:0 2px 8px rgba(0,0,0,.15);
+  margin-bottom:4px;
+}
+.header p {
+  font-size:13px;
+  color:rgba(255,255,255,.85);
+  font-weight:600;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  padding:0 16px;
+  margin-top:-16px;
+  position:relative;
+  z-index:2;
+  max-width:600px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.stat {
+  background:var(--card);
+  border-radius:var(--r);
+  padding:14px;
+  box-shadow:var(--shadow-lg);
+  text-align:center;
+}
+.stat.j { border-top:4px solid var(--jofre); }
+.stat.a { border-top:4px solid var(--alba); }
+.stat-name { font-family:'Quicksand',sans-serif; font-weight:700; font-size:15px; }
+.stat-name.j { color:var(--jofre); }
+.stat-name.a { color:var(--alba); }
+.stat-kcal { font-size:24px; font-weight:800; margin:2px 0; }
+.stat-detail { font-size:11px; color:var(--text2); font-weight:600; }
+.stat-goal { font-size:11px; color:var(--green); font-weight:700; margin-top:2px; }
+
+.tabs-wrap {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--cream);
+  padding:16px 0 0;
+  margin-top:16px;
+}
+.tabs {
+  display:flex;
+  gap:6px;
+  padding:0 16px 12px;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar { display:none; }
+.tab {
+  flex-shrink:0;
+  padding:8px 16px;
+  border-radius:24px;
+  font-family:'Quicksand',sans-serif;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+  transition:all .2s;
+  border:2px solid transparent;
+  background:var(--card);
+  color:var(--text2);
+  box-shadow:0 1px 4px rgba(0,0,0,.06);
+  white-space:nowrap;
+}
+.tab:hover { transform:translateY(-1px); box-shadow:var(--shadow); }
+.tab.active { color:#fff; transform:translateY(-1px); box-shadow:var(--shadow-lg); }
+.tab[data-i="0"].active { background:var(--coral); }
+.tab[data-i="1"].active { background:var(--teal); }
+.tab[data-i="2"].active { background:var(--jofre); }
+.tab[data-i="3"].active { background:var(--orange); }
+.tab[data-i="4"].active { background:var(--green); }
+.tab[data-i="5"].active { background:var(--coral); }
+.tab[data-i="6"].active { background:var(--alba); }
+.tab[data-i="7"].active { background:#6B6560; }
+
+.content { padding:0 16px 32px; max-width:700px; margin:0 auto; }
+
+.day-page { display:none; animation:fadeIn .3s ease; }
+.day-page.active { display:block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+.day-title {
+  font-family:'Quicksand',sans-serif;
+  font-weight:800;
+  font-size:22px;
+  margin:8px 0 4px;
+}
+.day-sub {
+  font-size:12px;
+  color:var(--text2);
+  font-weight:600;
+  margin-bottom:16px;
+}
+
+.meal-card {
+  background:var(--card);
+  border-radius:var(--r);
+  box-shadow:var(--shadow);
+  margin:12px 0;
+  overflow:hidden;
+}
+.meal-header {
+  padding:12px 16px;
+  font-family:'Quicksand',sans-serif;
+  font-weight:700;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.meal-header.esmorzar { background:var(--yellow-bg); color:#A67C00; }
+.meal-header.dinar { background:var(--green-bg); color:#2B7A42; }
+.meal-header.sopar { background:var(--alba-light); color:#7A2D8E; }
+.meal-header.ruta { background:var(--jofre-bg); color:var(--jofre); }
+.meal-header.berena { background:var(--orange-bg); color:#B36B00; }
+.meal-emoji { font-size:18px; }
+
+.food-row {
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  gap:4px 12px;
+  padding:8px 16px;
+  font-size:13px;
+  align-items:center;
+  border-bottom:1px solid #F5F0EB;
+}
+.food-row:last-child { border-bottom:none; }
+.food-name { font-weight:600; }
+.food-qty {
+  font-size:12px;
+  font-weight:600;
+  padding:2px 8px;
+  border-radius:6px;
+  text-align:center;
+  white-space:nowrap;
+}
+.food-qty.j { background:var(--jofre-bg); color:var(--jofre); }
+.food-qty.a { background:var(--alba-bg); color:var(--alba); }
+
+.food-row-single {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:4px 12px;
+  padding:8px 16px;
+  font-size:13px;
+  align-items:center;
+  border-bottom:1px solid #F5F0EB;
+}
+
+.free-note {
+  padding:6px 16px 10px;
+  font-size:11px;
+  color:var(--text3);
+  font-style:italic;
+}
+
+.macro-row {
+  display:flex;
+  gap:6px;
+  padding:10px 16px;
+  flex-wrap:wrap;
+  background:#FAFAF8;
+  border-top:1px solid #F0EBE6;
+}
+.macro-row.j-row { border-left:4px solid var(--jofre); }
+.macro-row.a-row { border-left:4px solid var(--alba); }
+.macro-pill {
+  font-size:11px;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:6px;
+}
+.macro-pill.kcal { background:#2D2A26; color:#fff; }
+.macro-pill.prot { background:var(--jofre-bg); color:var(--jofre); }
+.macro-pill.carb { background:var(--orange-bg); color:#B36B00; }
+.macro-pill.fat { background:var(--alba-bg); color:var(--alba); }
+.macro-label { font-size:10px; font-weight:700; margin-right:4px; }
+.macro-label.j { color:var(--jofre); }
+.macro-label.a { color:var(--alba); }
+
+.alert {
+  padding:10px 14px;
+  border-radius:var(--r-sm);
+  font-size:12px;
+  font-weight:600;
+  margin:12px 0;
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+}
+.alert-info { background:var(--jofre-bg); color:var(--jofre); }
+.alert-warn { background:var(--orange-bg); color:#9A5E00; }
+.alert-ok { background:var(--green-bg); color:#2B7A42; }
+.alert-emoji { font-size:16px; flex-shrink:0; }
+
+.bf-option {
+  background:var(--card);
+  border-radius:var(--r);
+  box-shadow:var(--shadow);
+  margin:10px 0;
+  overflow:hidden;
+}
+.bf-header {
+  padding:10px 14px;
+  font-weight:700;
+  font-size:13px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+  user-select:none;
+}
+.bf-header:hover { background:#FAFAF8; }
+.bf-body { display:none; padding:0 0 4px; }
+.bf-option.open .bf-body { display:block; }
+.bf-arrow { margin-left:auto; font-size:11px; color:var(--text3); transition:transform .2s; }
+.bf-option.open .bf-arrow { transform:rotate(180deg); }
+.bf-tag { font-size:10px; padding:2px 6px; border-radius:4px; font-weight:700; }
+.bf-tag.rec { background:var(--green-bg); color:var(--green); }
+
+.rules-card {
+  background:var(--card);
+  border-radius:var(--r);
+  box-shadow:var(--shadow);
+  padding:16px;
+  margin:12px 0;
+}
+.rule {
+  display:flex;
+  gap:10px;
+  padding:6px 0;
+  font-size:13px;
+  align-items:flex-start;
+}
+.rule-num {
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  font-weight:800;
+  flex-shrink:0;
+  color:#fff;
+}
+
+.summary-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+  margin:8px 0;
+}
+.summary-table th {
+  text-align:left;
+  padding:6px 8px;
+  font-size:10px;
+  color:var(--text3);
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  border-bottom:2px solid #F0EBE6;
+}
+.summary-table th:nth-child(n+2) { text-align:center; }
+.summary-table td {
+  padding:6px 8px;
+  border-bottom:1px solid #F5F0EB;
+  font-weight:600;
+}
+.summary-table td:nth-child(n+2) { text-align:center; font-family:'Quicksand',sans-serif; }
+.summary-table tr:last-child td { border-bottom:none; font-weight:800; background:var(--warm); }
+
+@media (max-width:480px) {
+  .header { padding:22px 16px 16px; }
+  .header h1 { font-size:22px; }
+  .stats { gap:8px; }
+  .stat { padding:10px; }
+  .stat-kcal { font-size:20px; }
+  .day-title { font-size:19px; }
+  .food-row { grid-template-columns:1fr auto auto; gap:3px 8px; padding:7px 12px; font-size:12px; }
+  .food-qty { font-size:11px; padding:2px 6px; }
+  .tab { padding:7px 12px; font-size:12px; }
+  .meal-header { font-size:13px; padding:10px 12px; }
+  .macro-row { padding:8px 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🍽️ Menú Setmanal</h1>
+  <p>Jofre & Alba — Pla de nutrició personalitzat</p>
+</div>
+
+<div class="stats">
+  <div class="stat j">
+    <div class="stat-name j">🚴 Jofre</div>
+    <div class="stat-kcal">2,350</div>
+    <div class="stat-detail">kcal/dia · 175P · 273C · 61F</div>
+    <div class="stat-goal">→ 0.55 kg/set</div>
+  </div>
+  <div class="stat a">
+    <div class="stat-name a">🧘 Alba</div>
+    <div class="stat-kcal">1,785</div>
+    <div class="stat-detail">kcal/dia · 153P · 181C · 49F</div>
+    <div class="stat-goal">→ 0.45 kg/set</div>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-i="0" onclick="show(0)">🍳 Esmorzar</div>
+    <div class="tab" data-i="1" onclick="show(1)">Dl</div>
+    <div class="tab" data-i="2" onclick="show(2)">Dm</div>
+    <div class="tab" data-i="3" onclick="show(3)">Dx</div>
+    <div class="tab" data-i="4" onclick="show(4)">Dj ⚡</div>
+    <div class="tab" data-i="5" onclick="show(5)">Dv</div>
+    <div class="tab" data-i="6" onclick="show(6)">Ds 🚴</div>
+    <div class="tab" data-i="7" onclick="show(7)">Dg</div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ESMORZAR -->
+<div class="day-page active" id="p0">
+<div class="day-title">Esmorzar + Whey</div>
+<div class="day-sub">Diari (excepte dissabte per a Jofre). Tots dos: 2 whey de 30g al dia.</div>
+
+<div class="bf-option open" onclick="this.classList.toggle('open')">
+<div class="bf-header">🥣 Opció A — Bowl civada + whey <span class="bf-tag rec">Recomanada</span><span class="bf-arrow">▼</span></div>
+<div class="bf-body">
+<div class="food-row"><span class="food-name">Yogur grec natural</span><span class="food-qty j">200g</span><span class="food-qty a">200g</span></div>
+<div class="food-row"><span class="food-name">Civada (sec)</span><span class="food-qty j">60g</span><span class="food-qty a">40g</span></div>
+<div class="food-row"><span class="food-name">Plàtan</span><span class="food-qty j">1 ud</span><span class="food-qty a">1 ud</span></div>
+<div class="food-row"><span class="food-name">Whey protein</span><span class="food-qty j">30g</span><span class="food-qty a">30g</span></div>
+<div class="macro-row j-row"><span class="macro-label j">Jofre:</span><span class="macro-pill kcal">648 kcal</span><span class="macro-pill prot">51P</span><span class="macro-pill carb">79C</span></div>
+<div class="macro-row a-row"><span class="macro-label a">Alba:</span><span class="macro-pill kcal">573 kcal</span><span class="macro-pill prot">48P</span><span class="macro-pill carb">65C</span></div>
+</div></div>
+
+<div class="bf-option" onclick="this.classList.toggle('open')">
+<div class="bf-header">🥖 Opció B — Entrepà pernil / gall dindi<span class="bf-arrow">▼</span></div>
+<div class="bf-body">
+<div class="food-row-single"><span class="food-name">Pa</span><span class="food-qty j">100g</span></div>
+<div class="food-row-single"><span class="food-name">Pernil salat o gall dindi</span><span class="food-qty j">80g</span></div>
+<div class="food-row-single"><span class="food-name">Tomàquet untat + oli 5ml</span><span class="food-qty j">30g + 5ml</span></div>
+<div class="macro-row"><span class="macro-pill kcal">414 kcal</span><span class="macro-pill prot">27P</span><span class="macro-pill carb">51C</span></div>
+</div></div>
+
+<div class="bf-option" onclick="this.classList.toggle('open')">
+<div class="bf-header">🍳 Opció C — Entrepà truita francesa<span class="bf-arrow">▼</span></div>
+<div class="bf-body">
+<div class="food-row-single"><span class="food-name">Pa</span><span class="food-qty j">100g</span></div>
+<div class="food-row-single"><span class="food-name">Truita (2 ous) + oli 5ml</span><span class="food-qty j">2 ous + 5ml</span></div>
+<div class="macro-row"><span class="macro-pill kcal">460 kcal</span><span class="macro-pill prot">21P</span><span class="macro-pill carb">50C</span></div>
+</div></div>
+
+<div class="bf-option" onclick="this.classList.toggle('open')">
+<div class="bf-header">🐟 Opció D — Entrepà tonyina al natural<span class="bf-arrow">▼</span></div>
+<div class="bf-body">
+<div class="food-row-single"><span class="food-name">Pa</span><span class="food-qty j">100g</span></div>
+<div class="food-row-single"><span class="food-name">Tonyina al natural</span><span class="food-qty j">80g</span></div>
+<div class="food-row-single"><span class="food-name">Tomàquet untat + oli 5ml</span><span class="food-qty j">30g + 5ml</span></div>
+<div class="macro-row"><span class="macro-pill kcal">386 kcal</span><span class="macro-pill prot">29P</span><span class="macro-pill carb">51C</span></div>
+</div></div>
+
+<div class="alert alert-warn"><span class="alert-emoji">⚠️</span>Les opcions B, C i D tenen menys proteïna. Si les trieu, la 2a whey és imprescindible.</div>
+
+<div class="day-title" style="margin-top:24px">📋 Regles</div>
+<div class="rules-card">
+<div class="rule"><span class="rule-num" style="background:var(--coral)">1</span>Pesa cereals, pasta i arròs en SEC. Llegums en CUIT.</div>
+<div class="rule"><span class="rule-num" style="background:var(--orange)">2</span>Oli: usa cullera (10ml = 88 kcal). Mai a ull.</div>
+<div class="rule"><span class="rule-num" style="background:var(--jofre)">3</span>Jofre: berena (plàtan + whey) si +3h des del dinar i toca entrenar.</div>
+<div class="rule"><span class="rule-num" style="background:var(--teal)">4</span>Dissabte Jofre: menja durant la ruta. No esperis.</div>
+<div class="rule"><span class="rule-num" style="background:var(--coral)">5</span>Zero alcohol fins acabar el pla.</div>
+<div class="rule"><span class="rule-num" style="background:var(--green)">6</span>Fora de casa: proteïna + verdura, sense fritos ni pa extra.</div>
+<div class="rule"><span class="rule-num" style="background:var(--alba)">7</span>Peseu-vos cada matí en dejú. Mitjana setmanal.</div>
+<div class="rule"><span class="rule-num" style="background:var(--yellow);color:var(--text)">8</span>Verdures a les amanides i tomàquet triturat: lliure!</div>
+</div>
+</div>
+
+<!-- DILLUNS -->
+<div class="day-page" id="p1">
+<div class="day-title">Dilluns</div>
+<div class="day-sub">Descans · Jofre 2,096 kcal · Alba 1,700 kcal</div>
+
+<div class="meal-card">
+<div class="meal-header dinar"><span class="meal-emoji">☀️</span> Dinar</div>
+<div class="food-row"><span class="food-name">Coliflor o bròcoli</span><span class="food-qty j">250g</span><span class="food-qty a">250g</span></div>
+<div class="food-row"><span class="food-name">Patata</span><span class="food-qty j">250g</span><span class="food-qty a">220g</span></div>
+<div class="food-row"><span class="food-name">Llom de porc</span><span class="food-qty j">180g</span><span class="food-qty a">150g</span></div>
+<div class="food-row"><span class="food-name">Oli d'oliva</span><span class="food-qty j">10ml</span><span class="food-qty a">5ml</span></div>
+<div class="food-row"><span class="food-name">Pa</span><span class="food-qty j">60g</span><span class="food-qty a">40g</span></div>
+</div>
+
+<div class="meal-card">
+<div class="meal-header sopar"><span class="meal-emoji">🌙</span> Sopar — Kebab saludable</div>
+<div class="food-row"><span class="food-name">Pit de pollastre</span><span class="food-qty j">150g</span><span class="food-qty a">130g</span></div>
+<div class="food-row"><span class="food-name">Tortilla fajita</span><span class="food-qty j">2 ud</span><span class="food-qty a">1 ud</span></div>
+<div class="food-row"><span class="food-name">Verdures</span><span class="food-qty j">120g</span><span class="food-qty a">120g</span></div>
+<div class="food-row"><span class="food-name">Salsa iogurt/mostassa</span><span class="food-qty j">15g</span><span class="food-qty a">15g</span></div>
+</div>
+</div>
+
+<!-- DIMARTS -->
+<div class="day-page" id="p2">
+<div class="day-title">Dimarts</div>
+<div class="day-sub">Descans · Jofre 2,078 kcal · Alba 1,758 kcal</div>
+
+<div class="meal-card">
+<div class="meal-header dinar"><span class="meal-emoji">☀️</span> Dinar — Amanida de llegums</div>
+<div class="food-row"><span class="food-name">Llegums (cigrons/llenties)</span><span class="food-qty j">200g cuit</span><span class="food-qty a">175g cuit</span></div>
+<div class="food-row"><span class="food-name">Tonyina al natural (llauna)</span><span class="food-qty j">120g</span><span class="food-qty a">100g</span></div>
+<div class="food-row"><span class="food-name">Ous</span><span class="food-qty j">2 ud</span><span class="food-qty a">2 ud</span></div>
+<div class="food-row"><span class="food-name">Formatge fresc</span><span class="food-qty j">40g</span><span class="food-qty a">30g</span></div>
+<div class="food-row"><span class="food-name">Oli d'oliva</span><span class="food-qty j">10ml</span><span class="food-qty a">5ml</span></div>
+<div class="food-row"><span class="food-name">Pa</span><span class="food-qty j">60g</span><span class="food-qty a">40g</span></div>
+<div class="free-note">+ tomàquet, ceba, pebrot, enciam, cogombre al gust 🥗</div>
+</div>
+
+<div class="meal-card">
+<div class="meal-header sopar"><span class="meal-emoji">🌙</span> Sopar</div>
+<div class="food-row"><span class="food-name">Peix blanc (lluç/rap/bacallà)</span><span class="food-qty j">180g</span><span class="food-qty a">160g</span></div>
+<div class="food-row"><span class="food-name">Patata o moniato</span><span class="food-qty j">250g</span><span class="food-qty a">220g</span></div>
+<div class="food-row"><span class="food-name">Verdura</span><span class="food-qty j">150g</span><span class="food-qty a">150g</span></div>
+<div class="food-row"><span class="food-name">Oli d'oliva</span><span class="food-qty j">10ml</span><span class="food-qty a">5ml</span></div>
+</div>
+</div>
+
+<!-- DIMECRES -->
+<div class="day-page" id="p3">
+<div class="day-title">Dimecres</div>
+<div class="day-sub">Jofre: Z2-Z3 🚴 · Alba: descans · Jofre 2,588 kcal · Alba 1,805 kcal</div>
+
+<div class="meal-card">
+<div class="meal-header dinar"><span class="meal-emoji">☀️</span> Dinar — Bolonyesa amb gnocchis</div>
+<div class="food-row"><span class="food-name">Carn picada vedella</span><span class="food-qty j">150g</span><span class="food-qty a">100g</span></div>
+<div class="food-row"><span class="food-name">Gnocchis</span><span class="food-qty j">300g</span><span class="food-qty a">200g</span></div>
+<div class="food-row"><span class="food-name">Tomàquet triturat natural</span><span class="food-qty j">150g</span><span class="food-qty a">150g</span></div>
+<div class="food-row"><span class="food-name">Oli d'oliva</span><span class="food-qty j">10ml</span><span class="food-qty a">5ml</span></div>
+<div class="food-row"><span class="food-name">Pa</span><span class="food-qty j">40g</span><span class="food-qty a">—</span></div>
+</div>
+
+<div class="alert alert-info"><span class="alert-emoji">🍌</span><strong>Jofre — Berena pre-entreno</strong> (si +3h des del dinar): Plàtan 1 ud. La 2a whey pot anar aquí.</div>
+
+<div class="meal-card">
+<div class="meal-header sopar"><span class="meal-emoji">🌙</span> Sopar — Burrata + calamars</div>
+<div class="food-row"><span class="food-name">Burrata</span><span class="food-qty j">125g</span><span class="food-qty a">100g</span></div>
+<div class="food-row"><span class="food-name">Calamars</span><span class="food-qty j">160g</span><span class="food-qty a">130g</span></div>
+<div class="food-row"><span class="food-name">Patata o moniato</span><span class="food-qty j">300g</span><span class="food-qty a">200g</span></div>
+<div class="food-row"><span class="food-name">Oli d'oliva</span><span class="food-qty j">10ml</span><span class="food-qty a">5ml</span></div>
+</div>
+</div>
+
+<!-- DIJOUS -->
+<div class="day-page" id="p4">
+<div class="day-title">Dijous ⚡</div>
+<div class="day-sub">Jofre: Sweet Spot 🔥 · Alba: descans · Jofre 2,462 kcal · Alba 1,725 kcal</div>
+
+<div class="meal-card">
+<div class="meal-header dinar"><span class="meal-emoji">☀️</span> Dinar — Pasta amb samfaina</div>
+<div class="food-row"><span class="food-name">Pasta</span><span class="food-qty j">130g sec</span><span class="food-qty a">90g sec</span></div>
+<div class="food-row"><span class="food-name">Samfaina</span><span class="food-qty j">150g</span><span class="food-qty a">150g</span></div>
+<div class="food-row"><span class="food-name">Tonyina al natural (llauna)</span><span class="food-qty j">120g</span><span class="food-qty a">100g</span></div>
+<div class="food-row"><span class="food-name">Oli d'oliva</span><span class="food-qty j">10ml</span><span class="food-qty a">5ml</span></div>
+<div class="food-row"><span class="food-name">Pa</span><span class="food-qty j">40g</span><span class="food-qty a">—</span></div>
+<div class="free-note">+ tomàquet triturat natural al gust 🍅</div>
+</div>
+
+<div class="alert alert-warn"><span class="alert-emoji">⚡</span><strong>Jofre — Berena OBLIGATÒRIA:</strong> Plàtan 1 ud + Whey 30g (45-60 min abans de l'entreno)</div>
+
+<div class="meal-card">
+<div class="meal-header sopar"><span class="meal-emoji">🌙</span> Sopar — Mongeta verda + truita</div>
+<div class="food-row"><span class="food-name">Mongeta verda</span><span class="food-qty j">200g</span><span class="food-qty a">200g</span></div>
+<div class="food-row"><span class="food-name">Patata</span><span class="food-qty j">300g</span><span class="food-qty a">220g</span></div>
+<div class="food-row"><span class="food-name">Truita francesa</span><span class="food-qty j">4 ous</span><span class="food-qty a">3 ous</span></div>
+<div class="food-row"><span class="food-name">Oli d'oliva</span><span class="food-qty j">5ml</span><span class="food-qty a">5ml</span></div>
+<div class="food-row"><span class="food-name">Pa</span><span class="food-qty j">40g</span><span class="food-qty a">—</span></div>
+</div>
+</div>
+
+<!-- DIVENDRES -->
+<div class="day-page" id="p5">
+<div class="day-title">Divendres</div>
+<div class="day-sub">Jofre: pre-càrrega dissabte · Alba: descans · Jofre 2,235 kcal · Alba 1,856 kcal</div>
+
+<div class="meal-card">
+<div class="meal-header dinar"><span class="meal-emoji">☀️</span> Dinar</div>
+<div class="food-row"><span class="food-name">Verdura variada</span><span class="food-qty j">200g</span><span class="food-qty a">200g</span></div>
+<div class="food-row"><span class="food-name">Salmó</span><span class="food-qty j">160g</span><span class="food-qty a">140g</span></div>
+<div class="food-row"><span class="food-name">Arròs</span><span class="food-qty j">100g sec</span><span class="food-qty a">80g sec</span></div>
+<div class="food-row"><span class="food-name">Oli d'oliva</span><span class="food-qty j">5ml</span><span class="food-qty a">5ml</span></div>
+</div>
+
+<div class="meal-card">
+<div class="meal-header sopar"><span class="meal-emoji">🌙</span> Sopar — Fajitas bolonyesa</div>
+<div class="food-row"><span class="food-name">Bolonyesa (sobrant dimecres)</span><span class="food-qty j">120g</span><span class="food-qty a">100g</span></div>
+<div class="food-row"><span class="food-name">Tortilla fajita</span><span class="food-qty j">2 ud</span><span class="food-qty a">1 ud</span></div>
+<div class="food-row"><span class="food-name">Arròs</span><span class="food-qty j">60g sec</span><span class="food-qty a">50g sec</span></div>
+<div class="food-row"><span class="food-name">Verdures</span><span class="food-qty j">80g</span><span class="food-qty a">80g</span></div>
+</div>
+</div>
+
+<!-- DISSABTE -->
+<div class="day-page" id="p6">
+<div class="day-title">Dissabte 🚴</div>
+<div class="day-sub">Jofre: sortida llarga · Alba: descans · Jofre 2,916 kcal · Alba 1,825 kcal</div>
+
+<div class="alert alert-info"><span class="alert-emoji">ℹ️</span>Jofre té esmorzar especial pre-ruta + nutrició durant la ruta. Alba fa esmorzar estàndard (Opció A).</div>
+
+<div class="meal-card">
+<div class="meal-header esmorzar"><span class="meal-emoji">🌅</span> Esmorzar Jofre — Pre-ruta (1.5-2h abans)</div>
+<div class="food-row-single"><span class="food-name">Pa de motlle</span><span class="food-qty j">100g (4 llesques)</span></div>
+<div class="food-row-single"><span class="food-name">Melmelada</span><span class="food-qty j">30g</span></div>
+<div class="food-row-single"><span class="food-name">Plàtan</span><span class="food-qty j">1 ud</span></div>
+<div class="food-row-single"><span class="food-name">Whey</span><span class="food-qty j">30g</span></div>
+</div>
+
+<div class="meal-card">
+<div class="meal-header ruta"><span class="meal-emoji">🚴</span> Jofre — Durant la ruta (2-2.5h)</div>
+<div class="food-row-single"><span class="food-name">Gels energètics</span><span class="food-qty j">2 ud</span></div>
+<div class="food-row-single"><span class="food-name">Plàtan</span><span class="food-qty j">1 ud</span></div>
+<div class="food-row-single"><span class="food-name">Barreta energètica</span><span class="food-qty j">1 ud</span></div>
+</div>
+
+<div class="meal-card">
+<div class="meal-header dinar"><span class="meal-emoji">☀️</span> Dinar post-ruta</div>
+<div class="food-row"><span class="food-name">Pollastre o vedella</span><span class="food-qty j">200g</span><span class="food-qty a">160g</span></div>
+<div class="food-row"><span class="food-name">Arròs</span><span class="food-qty j">150g sec</span><span class="food-qty a">80g sec</span></div>
+<div class="food-row"><span class="food-name">Amanida variada</span><span class="food-qty j">150g</span><span class="food-qty a">150g</span></div>
+<div class="food-row"><span class="food-name">Oli d'oliva</span><span class="food-qty j">10ml</span><span class="food-qty a">5ml</span></div>
+<div class="food-row"><span class="food-name">Pa</span><span class="food-qty j">60g</span><span class="food-qty a">—</span></div>
+</div>
+
+<div class="meal-card">
+<div class="meal-header sopar"><span class="meal-emoji">🌙</span> Sopar</div>
+<div class="food-row"><span class="food-name">Peix (salmó o bacallà)</span><span class="food-qty j">150g</span><span class="food-qty a">130g</span></div>
+<div class="food-row"><span class="food-name">Patata o moniato</span><span class="food-qty j">250g</span><span class="food-qty a">200g</span></div>
+<div class="food-row"><span class="food-name">Verdura</span><span class="food-qty j">150g</span><span class="food-qty a">150g</span></div>
+<div class="food-row"><span class="food-name">Oli d'oliva</span><span class="food-qty j">10ml</span><span class="food-qty a">5ml</span></div>
+</div>
+</div>
+
+<!-- DIUMENGE -->
+<div class="day-page" id="p7">
+<div class="day-title">Diumenge</div>
+<div class="day-sub">Descans · Jofre 2,076 kcal · Alba 1,828 kcal</div>
+
+<div class="meal-card">
+<div class="meal-header dinar"><span class="meal-emoji">☀️</span> Dinar</div>
+<div class="food-row"><span class="food-name">Pollastre o vedella a la planxa</span><span class="food-qty j">200g</span><span class="food-qty a">160g</span></div>
+<div class="food-row"><span class="food-name">Arròs o quinoa</span><span class="food-qty j">80g sec</span><span class="food-qty a">70g sec</span></div>
+<div class="food-row"><span class="food-name">Amanida variada</span><span class="food-qty j">150g</span><span class="food-qty a">150g</span></div>
+<div class="food-row"><span class="food-name">Oli d'oliva</span><span class="food-qty j">10ml</span><span class="food-qty a">5ml</span></div>
+</div>
+
+<div class="meal-card">
+<div class="meal-header sopar"><span class="meal-emoji">🌙</span> Sopar</div>
+<div class="food-row"><span class="food-name">Truita francesa</span><span class="food-qty j">3 ous</span><span class="food-qty a">3 ous</span></div>
+<div class="food-row"><span class="food-name">Pernil dolç o gall dindi</span><span class="food-qty j">80g</span><span class="food-qty a">70g</span></div>
+<div class="food-row"><span class="food-name">Moniato</span><span class="food-qty j">200g</span><span class="food-qty a">180g</span></div>
+<div class="food-row"><span class="food-name">Verdura (espinacs, xampinyons)</span><span class="food-qty j">150g</span><span class="food-qty a">150g</span></div>
+<div class="food-row"><span class="food-name">Oli d'oliva</span><span class="food-qty j">5ml</span><span class="food-qty a">5ml</span></div>
+</div>
+
+<div class="day-title" style="margin-top:24px">📊 Resum setmanal</div>
+<div class="meal-card" style="padding:12px">
+<table class="summary-table">
+<tr><th>Dia</th><th>🚴 Jofre</th><th>Obj</th><th>🧘 Alba</th><th>Obj</th></tr>
+<tr><td>Dilluns</td><td>2,096</td><td>2,200</td><td>1,700</td><td>1,780</td></tr>
+<tr><td>Dimarts</td><td>2,078</td><td>2,200</td><td>1,758</td><td>1,780</td></tr>
+<tr><td>Dimecres</td><td>2,588</td><td>2,600</td><td>1,805</td><td>1,780</td></tr>
+<tr><td>Dijous</td><td>2,462</td><td>2,600</td><td>1,725</td><td>1,780</td></tr>
+<tr><td>Divendres</td><td>2,235</td><td>2,200</td><td>1,856</td><td>1,780</td></tr>
+<tr><td>Dissabte</td><td>2,916</td><td>3,000</td><td>1,825</td><td>1,780</td></tr>
+<tr><td>Diumenge</td><td>2,076</td><td>2,200</td><td>1,828</td><td>1,780</td></tr>
+<tr><td>Mitjana</td><td>2,350</td><td>2,429</td><td>1,785</td><td>1,780</td></tr>
+</table>
+</div>
+
+<div class="alert alert-ok"><span class="alert-emoji">✅</span><strong>Jofre:</strong> dèficit ~4,200 kcal/set → 0.55 kg/set &nbsp; <strong>Alba:</strong> dèficit ~3,460 kcal/set → 0.45 kg/set</div>
+</div>
+
+</div>
+
+<div style="text-align:center;padding:16px;font-size:10px;color:var(--text3)">
+Font: USDA + BEDCA · Tonyina al natural · Llegums pes cuit · Abril 2026
+</div>
+
+<script>
+function show(i) {
+  document.querySelectorAll('.day-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('p'+i).classList.add('active');
+  document.querySelector('.tab[data-i="'+i+'"]').classList.add('active');
+  const tab = document.querySelector('.tab[data-i="'+i+'"]');
+  tab.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+}
+</script>
+
+</body>
+</html>
